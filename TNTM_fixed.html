@@ -643,15 +643,16 @@
                 <div class="slide-box"><img src="tntm behinde 2.jpeg" alt="Behind Scene"></div>
                 <div class="slide-box"><img src="tntm behinde3.jpeg" alt="Rehearsal"></div>
                 <div class="slide-box">
-    <iframe 
+   
+    <video 
         width="100%" 
         height="100%" 
-        src="tntm win video.mp4" 
-        title="Theater Practice Video" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen>
-    </iframe>
+        controls
+        preload="none"
+        style="object-fit:cover; width:100%; height:100%; cursor:pointer; background:#000;">
+        <source src="tntm win video.mp4" type="video/mp4">
+    </video>
+
 </div>
                 <div class="slide-box"><img src="tntm behinde4.jpeg" alt="Hall Practice"></div>
                 <div class="slide-box">
@@ -765,7 +766,7 @@
 <footer class="natyarpn-footer">
     <div class="footer-top-grid">
         <div class="footer-brand">
-            <h2>NATY<span>ARPN</span></h2>
+            <h2>NATY<span>ARPAN</span></h2>
             <p>Natyarpan creates a stage where every story finds its voice and lives beyond the curtain.</p>
         </div>
 
@@ -1161,7 +1162,7 @@ updateSlider();
 startAutoSlide();   
 
 // backend 
-const API_URL = 'http://localhost:3000/api/comments';
+const API_URL = 'https://natyarpan-backend.onrender.com/api/comments';
 
 async function postFeedback() {
     const nameInput = document.getElementById('user-name');

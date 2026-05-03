@@ -262,22 +262,29 @@
         }
 
         .section-title {
-            font-family: 'Cinzel', serif;
-            font-size: 2.8rem;
-            letter-spacing: 2px;
-            margin-bottom: 8px;
+           font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-align: center;
+    /* Ensure there is no default top margin pushing it down */
+    margin-top: 0; 
+    margin-bottom: 40px;
         }
 
         .show-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
             gap: 30px;
         }
 
         .show-card {
             background: var(--glass);
             border-radius: 25px;
-            padding: 35px;
+            padding:20px;
             border: 1px solid rgba(255,255,255,0.1);
             transition: all 0.4s ease;
             position: relative;
@@ -432,7 +439,7 @@
             margin: 0;
             background-color: var(--theater-blue);
             color: var(--white);
-            overflow-y: auto; 
+ 
         }
 
         header {
@@ -650,12 +657,14 @@
             width: 100%; height: 100%;
             backface-visibility: hidden;
             border-radius: 20px;
-            overflow: hidden;
             box-shadow: 0 30px 60px rgba(0,0,0,0.6);
             border: 1px solid rgba(255,255,255,0.1);
         }
 
-        .card-front { background: linear-gradient(45deg, #1a2a44, #001A3D); }
+        .card-front {
+            background: linear-gradient(45deg, #1a2a44, #001A3D);
+            overflow: hidden;
+        }
         .card-front img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
         .card-name-front {
@@ -677,6 +686,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+
+        
         }
 
         .member-header { margin-bottom: 40px; text-align: center; width: 100%; }
@@ -853,10 +864,10 @@
             .card-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
 
             /* --- TEAM SECTION --- */
-            :root { --card-width: 260px; --card-height: 400px; }
+            :root { --card-width: 260px; --card-height: 520px; }
             .team-card.prev { transform: translateX(-160px) scale(0.72) rotateY(18deg); }
             .team-card.next { transform: translateX(160px) scale(0.72) rotateY(-18deg); }
-            .card-stack { height: 480px; }
+            .card-stack { height: 580px; }
             .team-title { font-size: 1.8rem; }
 
             /* --- SCRATCH MODAL --- */
@@ -901,10 +912,10 @@
             .legacy-title { font-size: 1.5rem; }
 
             /* --- TEAM --- */
-            :root { --card-width: 220px; --card-height: 360px; }
+            :root { --card-width: 220px; --card-height: 480px; }
             .team-card.prev { transform: translateX(-120px) scale(0.65) rotateY(15deg); }
             .team-card.next { transform: translateX(120px) scale(0.65) rotateY(-15deg); }
-            .card-stack { height: 420px; }
+            .card-stack { height: 540px; }
             .name-back { font-size: 1.4rem; }
             .p-name { font-size: 1rem; }
 
@@ -1021,7 +1032,7 @@ html, body {
     .card-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
 
     /* TEAM */
-    :root { --card-width: 260px; --card-height: 400px; }
+    :root { --card-width: 260px; --card-height: 520px; }
     .card-stack { height: 460px; }
     .team-title  { font-size: 1.8rem; }
     .team-card.prev { transform: translateX(-160px) scale(0.72) rotateY(18deg); }
@@ -1104,4 +1115,128 @@ html, body {
     .card-stack { height: 370px; }
     .team-card.prev { transform: translateX(-90px)  scale(0.58) rotateY(12deg); }
     .team-card.next { transform: translateX(90px)   scale(0.58) rotateY(-12deg); }
+}
+
+@media (max-width: 480px) {
+    .show-grid {
+        grid-template-columns: 1fr;
+    }
+    .show-card {
+        padding: 20px;
+    }
+    .show-card h3 {
+        font-size: 1.3rem;
+    }
+}
+
+/* ================================================
+   TEAM CARD BACK — MOBILE FIT FIX
+   Ensures back-side content never overflows the card
+================================================ */
+
+/* --- Base fix: make card-back scrollable & use flex properly --- */
+.card-back {
+    overflow: hidden;               /* prevent content spill */
+    justify-content: flex-start;   /* align from top */
+}
+
+/* --- Tighten back on tablet (≤768px) --- */
+@media (max-width: 768px) {
+    .card-back {
+        padding: 20px 18px 16px;
+    }
+    .member-header {
+        margin-bottom: 28px;
+    }
+    .name-back {
+        font-size: 1.3rem;
+        line-height: 1.2;
+    }
+    .role-back {
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+        margin-top: 4px;
+    }
+    .credit-timeline {
+        padding-left: 16px;
+    }
+    .entry {
+        margin-bottom: 12px;
+    }
+    .entry::before {
+        left: -20px;
+        width: 7px;
+        height: 7px;
+        top: 6px;
+    }
+    .p-name {
+        font-size: 0.9rem;
+        margin-bottom: 1px;
+    }
+    .p-role {
+        font-size: 0.6rem;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* --- Extra tight on small phones (≤480px) --- */
+@media (max-width: 480px) {
+    .card-back {
+        padding: 14px 14px 10px;
+    }
+    .member-header {
+        margin-bottom: 22px;
+    }
+    .name-back {
+        font-size: 1.1rem;
+    }
+    .role-back {
+        font-size: 0.58rem;
+        letter-spacing: 1.5px;
+        margin-top: 3px;
+    }
+    .credit-timeline {
+        padding-left: 14px;
+    }
+    .entry {
+        margin-bottom: 9px;
+    }
+    .entry::before {
+        left: -18px;
+        width: 6px;
+        height: 6px;
+        top: 5px;
+    }
+    .p-name {
+        font-size: 0.82rem;
+    }
+    .p-role {
+        font-size: 0.55rem;
+    }
+}
+
+/* --- Very small phones (≤360px) --- */
+@media (max-width: 360px) {
+    .card-back {
+        padding: 12px 12px 8px;
+    }
+    .member-header {
+        margin-bottom: 18px;
+    }
+    .name-back {
+        font-size: 1rem;
+    }
+    .role-back {
+        font-size: 0.52rem;
+        letter-spacing: 1px;
+    }
+    .entry {
+        margin-bottom: 7px;
+    }
+    .p-name {
+        font-size: 0.75rem;
+    }
+    .p-role {
+        font-size: 0.5rem;
+    }
 }
