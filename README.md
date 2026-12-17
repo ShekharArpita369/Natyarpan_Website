@@ -30,3 +30,11 @@
 - A complete full-stack project, from designing the UI to connecting the backend API and deploying it live
 - Built to give student artists a digital platform for their work
 - Preserves the club's theatrical legacy in one place
+
+## 👤 Author
+ 
+**Arpita Shekhar**
+- GitHub: [@ShekharArpita369](https://github.com/ShekharArpita369)
+- LinkedIn: [Arpita Shekhar](https://www.linkedin.com/in/arpita-shekhar3/)
+ 
+---
